@@ -39,6 +39,9 @@ function main(): void {
   mkdirSync(outputDir, { recursive: true });
   copyFileSync(sourcePath, targetPath);
 
+  // The checks below prove the copy is a byte-for-byte replica of the
+  // original: first the file size must match, then the SHA-256 digest
+  // must match — a digest collision on a changed file is infeasible.
   const targetInfo = statSync(targetPath);
   if (targetInfo.size !== sourceInfo.size) {
     throw new Error(
